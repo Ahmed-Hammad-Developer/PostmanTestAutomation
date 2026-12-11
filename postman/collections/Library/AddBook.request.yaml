@@ -1,0 +1,17 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/Library/Addbook.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Learn Appium Automation with Java\",\r
+
+    \  \"isbn\": \"ctham\",\r
+
+    \  \"aisle\": \"227\",\r
+
+    \  \"author\": \"John foe\"\r
+
+    }"
+order: 1000

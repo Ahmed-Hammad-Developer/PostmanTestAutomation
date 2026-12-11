@@ -1,0 +1,7 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/Library/DeleteBook.php
+method: POST
+body:
+  type: json
+  content: "{\r\n    \"ID\":\"ctham227\"\r\n}"
+order: 3000

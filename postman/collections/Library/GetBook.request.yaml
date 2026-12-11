@@ -1,0 +1,6 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/Library/GetBook.php?ID=ctham227
+method: GET
+queryParams:
+  ID: ctham227
+order: 2000
