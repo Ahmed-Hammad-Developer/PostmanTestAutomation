@@ -1,1 +1,5 @@
 $kind: collection
+variables:
+  isbn: ""
+  ID: ""
+  author_name: ""

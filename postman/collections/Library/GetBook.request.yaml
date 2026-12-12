@@ -1,6 +1,88 @@
 $kind: http-request
-url: https://rahulshettyacademy.com/Library/GetBook.php?ID=ctham227
+url: "{{base_url}}/Library/GetBook.php?ID={{book_id}}"
 method: GET
 queryParams:
-  ID: ctham227
+  ID: "{{book_id}}"
+scripts:
+  - type: afterResponse
+    code: "const getBookResponse = pm.response.json(); //check the json schema of the response you can json schema generator\r
+
+      const schema = \r
+
+      \    {\r
+
+      \  \"title\": \"Generated schema for Root\",\r
+
+      \  \"type\": \"array\",\r
+
+      \  \"items\": {\r
+
+      \    \"type\": \"object\",\r
+
+      \    \"properties\": {\r
+
+      \      \"book_name\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      },\r
+
+      \      \"isbn\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      },\r
+
+      \      \"aisle\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      },\r
+
+      \      \"author\": {\r
+
+      \        \"type\": \"string\"\r
+
+      \      }\r
+
+      \    },\r
+
+      \    \"required\": [\r
+
+      \      \"book_name\",\r
+
+      \      \"isbn\",\r
+
+      \      \"aisle\",\r
+
+      \      \"author\"\r
+
+      \    ]\r
+
+      \  }\r
+
+      };\r
+
+      \r
+
+      pm.test(\"validate the json response logic\",function(){\r
+
+      \    console.log(getBookResponse);\r
+
+      \    pm.expect(getBookResponse[0].author).to.eql(pm.collectionVariables.get(\"author_name\"));\r
+
+      });\r
+
+      \r
+
+      pm.test(\"validate the json schema\",function(){\r
+
+      \    console.log(schema);\r
+
+      \    pm.response.to.have.status(200);\r
+
+      \    pm.response.to.have.jsonSchema(schema);\r
+
+      });"
+    language: text/javascript
 order: 2000

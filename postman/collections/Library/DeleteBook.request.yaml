@@ -1,7 +1,47 @@
 $kind: http-request
-url: https://rahulshettyacademy.com/Library/DeleteBook.php
+url: "{{base_url}}/Library/DeleteBook.php"
 method: POST
 body:
   type: json
-  content: "{\r\n    \"ID\":\"ctham227\"\r\n}"
+  content: "{\r\n    \"ID\":\"{{book_id}}\"\r\n}"
+scripts:
+  - type: afterResponse
+    code: "const schema = {\r
+
+      \  \"title\": \"Generated schema for Root\",\r
+
+      \  \"type\": \"object\",\r
+
+      \  \"properties\": {\r
+
+      \    \"msg\": {\r
+
+      \      \"type\": \"string\"\r
+
+      \    }\r
+
+      \  },\r
+
+      \  \"required\": [\r
+
+      \    \"msg\"\r
+
+      \  ]\r
+
+      };\r
+
+      pm.test(\"validate the json schema\",function(){\r
+
+      \    console.log(schema);\r
+
+      \    pm.response.to.have.status(200);\r
+
+      \    pm.response.to.have.jsonSchema(schema);\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \    pm.expect(jsonData.msg).to.eql(\"book is successfully deleted\");\r
+
+      });"
+    language: text/javascript
 order: 3000

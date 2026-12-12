@@ -1,2 +1,8 @@
 name: Globals
-values: []
+values:
+  - key: CompanyCode
+    value: ''
+    enabled: true
+  - key: book_id
+    value: ''
+    enabled: true
