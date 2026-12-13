@@ -3,3 +3,4 @@ variables:
   isbn: ""
   ID: ""
   author_name: ""
+  book_name: ""

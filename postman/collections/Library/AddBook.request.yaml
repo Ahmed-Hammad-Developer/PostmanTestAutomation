@@ -5,7 +5,7 @@ body:
   type: json
   content: "{\r
 
-    \  \"name\": \"Learn Appium Automation with Java\",\r
+    \  \"name\": \"{{book_name}}\",\r
 
     \  \"isbn\": \"{{isbn}}\",\r
 
@@ -25,6 +25,10 @@ scripts:
       pm.environment.set(\"book_id\", ID); // Store the ID in a collection variable for future use.  \r
 
       console.log(ID);\r
+
+      // isbn and aisle -> let's concatonate them together. \r
+
+      \r
 
       pm.test(\"Check if the response message is 'successfully added'\", function () {\r
 
@@ -56,6 +60,24 @@ scripts:
 
       \r
 
+      });\r
+
+      \r
+
+      \r
+
+      pm.test(\"ID logic validations\",function(){\r
+
+      \    const isbn_value = pm.collectionVariables.get(\"isbn\");\r
+
+      \    var req = JSON.parse(pm.request.body.raw);\r
+
+      \    const aisle_val = req.aisle;\r
+
+      \    const expected_id = isbn_value + aisle_val; // Expected ID logic\r
+
+      \    pm.expect(pm.environment.get(\"book_id\")).to.eql(expected_id); //Assertion for ID logic\r
+
       });"
     language: text/javascript
   - type: beforeRequest
@@ -71,6 +93,12 @@ scripts:
 
       pm.collectionVariables.set(\"isbn\", code+val);\r
 
-      pm.collectionVariables.set(\"author_name\",\"Ahmed Hammad\");"
+      pm.collectionVariables.set(\"book_name\", pm.iterationData.get(\"BookName\")); //column name BookName\r
+
+      console.log(pm.collectionVariables.get(\"book_name\"));\r
+
+      pm.collectionVariables.set(\"author_name\", pm.iterationData.get(\"Author\"));\r
+
+      console.log(pm.collectionVariables.get(\"author_name\"));"
     language: text/javascript
 order: 1000

@@ -1,0 +1,21 @@
+type: dataset
+name: Library – postman_books_data
+id: 7c894bfe-9fe5-493a-825e-400c2a485038
+data_dir: .resources
+sources:
+  - from: embedded_datasource
+    datasource:
+      name: source_library_postman_books_data
+      id: 8b29aed3-3a13-4830-a572-d037198c0e9b
+      dsKey: source_library_postman_books_data
+      format: csv
+      source_type: static
+      location:
+        type: local_filesystem
+        value: .resources/library-postman-books-data.csv
+views:
+  - from: embedded_view
+    view:
+      name: postman_books_data
+      id: 137b7356-14d8-485f-be1c-6ae724a03822
+      query: SELECT * FROM source_library_postman_books_data
