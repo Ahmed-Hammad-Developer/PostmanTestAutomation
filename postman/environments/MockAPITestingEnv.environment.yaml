@@ -1,0 +1,6 @@
+name: MockAPITestingEnv
+values:
+  - key: base_url
+    value: 'http://localhost:4500'
+  - key: course
+    value: 'postman'

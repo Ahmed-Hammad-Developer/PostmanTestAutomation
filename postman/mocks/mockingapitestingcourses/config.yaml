@@ -1,0 +1,15 @@
+id: 01a275a9-2648-7249-a789-23cf87fdcf73
+version: 1
+name: MockingAPITestingCourses
+slug: new-mock-fcef3
+enableSession: true
+protocol: http
+port: 4500
+autoRestartOnChange: true
+logging:
+  level: verbose
+  showBody: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

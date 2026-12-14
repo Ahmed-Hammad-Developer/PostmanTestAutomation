@@ -1,0 +1,41 @@
+$kind: http-request
+name: GetApiTestingCourses
+url: '{{base_url}}/getapitestingcourses'
+method: GET
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const body = pm.response.json();
+      const schema = {
+        type: "object",
+        properties: {
+          data: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                course: { type: "string" },
+                price: { type: "integer" },
+                category: { type: "string" }
+              },
+              required: ["course", "price", "category"]
+            }
+          }
+        },
+        required: ["data"]
+      };
+
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Response matches JSON schema", function () {
+        pm.response.to.have.jsonSchema(schema);
+      });
+
+      pm.test("JavaScript category is added", function () {
+        const categories = body.data.map(c => c.category.toLowerCase());
+        pm.expect(categories).to.include("javascript");
+      });
+order: 1000

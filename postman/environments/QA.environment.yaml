@@ -1,6 +1,8 @@
 name: QA
 values:
   - key: base_url
-    value: ''
+    value: 'http://localhost:4500'
+  - key: course
+    value: 'postman'
   - key: book_id
     value: ''

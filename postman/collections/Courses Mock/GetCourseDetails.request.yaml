@@ -1,0 +1,25 @@
+$kind: http-request
+name: GetCourseDetails
+url: '{{base_url}}/getcoursedetails?name={{course}}'
+method: GET
+queryParams:
+  - key: name
+    value: '{{course}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const body = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("JavaScript course details are retrieved", function () {
+        pm.expect(body.category.toLowerCase()).to.eql("javascript");
+      });
+
+      pm.test("Students count is greater than 10,000", function () {
+        pm.expect(body.students).to.be.above(10000);
+      });
+order: 2000
