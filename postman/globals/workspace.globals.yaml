@@ -6,3 +6,9 @@ values:
   - key: book_id
     value: ''
     enabled: true
+  - key: code
+    value: ''
+    enabled: true
+  - key: access_token
+    value: ''
+    enabled: true

@@ -1,0 +1,41 @@
+$kind: http-request
+url: https://www.googleapis.com/oauth2/v4/token?code={{code}}&client_id={{google_oauth_token_01jp}}&client_secret=erZOWM9g3UtwNRj340YYaK_W&redirect_uri=https://rahulshettyacademy.com/getCourse.php&grant_type=authorization_code
+method: POST
+queryParams:
+  - key: code
+    value: "{{code}}"
+    disabled: false
+    description: ""
+  - key: client_id
+    value: "{{google_oauth_token_01jp}}"
+    disabled: false
+    description: ""
+  - key: client_secret
+    value: erZOWM9g3UtwNRj340YYaK_W
+    disabled: false
+    description: ""
+  - key: redirect_uri
+    value: https://rahulshettyacademy.com/getCourse.php
+    disabled: false
+    description: ""
+  - key: grant_type
+    value: authorization_code
+    disabled: false
+    description: ""
+auth:
+  type: oauth2
+  credentials:
+    addTokenTo: header
+scripts:
+  - type: afterResponse
+    code: "const jsonData = pm.response.json();\r
+
+      const access_token = jsonData.access_token;\r
+
+      pm.globals.set(\"access_token\",access_token);\r
+
+      \r
+
+      \r\n"
+    language: text/javascript
+order: 3000

@@ -42,6 +42,16 @@ scripts:
 
       \    pm.expect(jsonData.msg).to.eql(\"book is successfully deleted\");\r
 
+      \    if(pm.collectionVariables.get(\"flag\"))\r
+
+      \    {\r
+
+      \        pm.execution.setNextRequest(\"AddBook\");\r
+
+      \        pm.collectionVariables.set(\"flag\",false);   \r
+
+      \    }\r
+
       });"
     language: text/javascript
 order: 3000

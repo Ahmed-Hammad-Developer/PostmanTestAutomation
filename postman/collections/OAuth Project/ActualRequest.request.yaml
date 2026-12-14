@@ -1,0 +1,96 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/getCourse.php?code={{code}}&scope=email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid&authuser=0&prompt=none#
+method: GET
+queryParams:
+  - key: code
+    value: "{{code}}"
+    disabled: false
+    description: ""
+  - key: scope
+    value: email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid
+    disabled: false
+    description: ""
+  - key: authuser
+    value: "0"
+    disabled: false
+    description: ""
+  - key: prompt
+    value: none
+    disabled: false
+    description: ""
+auth:
+  type: oauth2
+  credentials:
+    clientId: "{{google_oauth_token_01jp}}"
+    accessTokenUrl: https://www.googleapis.com/oauth2/v4/token
+    authUrl: https://accounts.google.com/o/oauth2/v2/auth
+    tokenName: Access Token
+    tokenType: Bearer
+    addTokenTo: queryParams
+    clientSecret: "{{auth_secret_0hbd}}"
+    scope: https://www.googleapis.com/auth/userinfo.email
+    state: State
+    redirect_uri: https://rahulshettyacademy.com/getCourse.php
+    useBrowser: false
+scripts:
+  - type: afterResponse
+    code: |+
+      const jsonData = pm.response.json();
+      const expectedCourses = ["Selenium Webdriver Java","Cypress","Protractor"];
+      const actualCourses = [];
+
+
+      pm.test("Course verfification",function()
+      {
+      const cypressObject = jsonData.courses.webAutomation.find(m => m.courseTitle === "Cypress");
+
+      pm.expect(cypressObject).to.be.an("object","Cypress not found");
+
+      });
+      pm.test("Properties verification",function()
+      {
+      const cypressObject = jsonData.courses.webAutomation.find(m => m.courseTitle === "Cypress");
+      pm.expect(cypressObject).to.have.all.keys('courseTitle','price');
+
+
+      });
+      pm.test("Validate Sum of API Courses",function()
+      {
+          let sum =0;
+        for(let i =0; i< jsonData.courses.api.length;i++)
+        {
+
+            sum = sum +  parseInt(jsonData.courses.api[i].price);
+        }
+        console.log(sum);
+        pm.expect(sum).to.be.eql(90);
+
+      });
+
+      pm.test("Validate Web Course Titles",function()
+      {
+          jsonData.courses.webAutomation.map(m=> actualCourses.push(m.courseTitle));
+          console.log(actualCourses);
+          pm.expect(expectedCourses).to.be.eql(actualCourses);
+
+
+      });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    language: text/javascript
+order: 3000

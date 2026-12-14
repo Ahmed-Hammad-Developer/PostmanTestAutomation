@@ -1,0 +1,8 @@
+$kind: collection
+variables:
+  - key: google_oauth_token_01jp
+    secret: true
+    disabled: false
+  - key: auth_secret_0hbd
+    value: ""
+    disabled: false

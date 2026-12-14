@@ -1,0 +1,10 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/getCourse.php?iss=https%3A%2F%2Faccounts.google.com&code=4%2F0Abco6UnFS4Hu8rbV7WtnVCBwSZ_sz5PEl_FUrbH4b8UfomL_kmbKMxigTVQ7QHoL6YIRdQ&scope=email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid&authuser=0&prompt=none
+method: GET
+queryParams:
+  iss: https%3A%2F%2Faccounts.google.com
+  code: 4%2F0Abco6UnFS4Hu8rbV7WtnVCBwSZ_sz5PEl_FUrbH4b8UfomL_kmbKMxigTVQ7QHoL6YIRdQ
+  scope: email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+openid
+  authuser: "0"
+  prompt: none
+order: 4000

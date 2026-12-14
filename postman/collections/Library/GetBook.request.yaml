@@ -83,6 +83,18 @@ scripts:
 
       \    pm.response.to.have.jsonSchema(schema);\r
 
+      });\r
+
+      \r
+
+      \r
+
+      pm.test(\"validate Schema\",()=>{\r
+
+      \    console.log(schema);\r
+
+      \    pm.response.to.have.jsonSchema(schema);\r
+
       });"
     language: text/javascript
 order: 2000

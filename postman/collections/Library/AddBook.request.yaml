@@ -7,7 +7,7 @@ body:
 
     \  \"name\": \"{{book_name}}\",\r
 
-    \  \"isbn\": \"{{isbn}}\",\r
+    \  \"isbn\": \"fhfghgjgn\",\r
 
     \  \"aisle\": \"227\",\r
 
@@ -16,69 +16,67 @@ body:
     }"
 scripts:
   - type: afterResponse
-    code: "//Assertion and validation the response\r
+    code: |-
+      //Assertion and validation the response
+      const jsonData = pm.response.json(); 
+      const ID = jsonData.ID; // Extract the ID from the response body 
+      var req = JSON.parse(pm.request.body.raw);
+      const isbn_value = pm.collectionVariables.get("isbn");
 
-      const jsonData = pm.response.json(); \r
 
-      const ID = jsonData.ID; // Extract the ID from the response body \r
+      pm.environment.set("book_id", ID); // Store the ID in a collection variable for future use.  
+      console.log(ID);
 
-      pm.environment.set(\"book_id\", ID); // Store the ID in a collection variable for future use.  \r
+      function cleanupScript()
+      {
+          // run this script if the book already exists.
+          // Step1: delete the book by sending the delete the request
+          const book_id = generateBookID();
+          pm.environment.set("book_id",book_id);
+          pm.collectionVariables.set("flag",true);
+          pm.execution.setNextRequest("DeleteBook");  
+      }
 
-      console.log(ID);\r
+      function generateBookID()
+      {
+          // const expected_id = isbn_value + req.aisle; // Expected ID logic
+          const expected_id = req.isbn + req.aisle ;
+          return expected_id;  // Return the generated book ID.
+      }
 
-      // isbn and aisle -> let's concatonate them together. \r
+      // isbn and aisle -> let's concatonate them together. 
+      try
+      {
+          pm.test("Check response message", function () {
+              if (jsonData.Msg === "successfully added") {
+                  pm.response.to.have.status(200);
+                  pm.expect(jsonData.ID).to.not.be.null;
+                  pm.expect(jsonData).have.property("Msg");
+              } else if (jsonData.Msg === "Book Already Exists") {
+                  pm.expect(jsonData.Msg).to.eql("Book Already Exists");
+                  cleanupScript();
+              } else {
+                  pm.expect.fail("Unexpected message: " + jsonData.Msg);
+              }
+          });
+      }
+      catch(err)
+      {   
+          console.log("Error in test execution: " + err);
+      }
 
-      \r
 
-      pm.test(\"Check if the response message is 'successfully added'\", function () {\r
+      // see postman-sandbox-api-reference
+      pm.test("Headers cookies responstime validations",function(){
+          pm.expect(pm.response.headers.get("Content-Type")).to.eql("application/json;charset=UTF-8"); 
+          pm.expect(pm.response.responseTime).to.be.below(1200); //Assertion for response time
+      });
 
-      \    pm.response.to.have.jsonBody('Msg', 'successfully added');\r
 
-      \     //pm.expect(jsonData.Msg).to.eql('successfully added');\r
-
-      \    pm.response.to.have.status(200);\r
-
-      \    pm.expect(jsonData.ID).to.not.be.null;\r
-
-      \    pm.expect(jsonData).have.property(\"Msg\");\r
-
-      });\r
-
-      \r
-
-      // see postman-sandbox-api-reference\r
-
-      pm.test(\"Headers cookies responstime validations\",function(){\r
-
-      \    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json;charset=UTF-8\"); \r
-
-      \    // pm.response.to.have.header(\"Content-Type\", \"application/json;charset=UTF-8\");\r
-
-      \    pm.expect(pm.response.responseTime).to.be.below(1200); //Assertion for response time\r
-
-      \    pm.expect(pm.response.text()).to.include(\"successfully added\"); // Assertion for text\r
-
-      \r
-
-      });\r
-
-      \r
-
-      \r
-
-      pm.test(\"ID logic validations\",function(){\r
-
-      \    const isbn_value = pm.collectionVariables.get(\"isbn\");\r
-
-      \    var req = JSON.parse(pm.request.body.raw);\r
-
-      \    const aisle_val = req.aisle;\r
-
-      \    const expected_id = isbn_value + aisle_val; // Expected ID logic\r
-
-      \    pm.expect(pm.environment.get(\"book_id\")).to.eql(expected_id); //Assertion for ID logic\r
-
-      });"
+      pm.test("ID logic validations",function(){
+          const expected_id = generateBookID();
+          pm.expect(jsonData.ID).to.eql(expected_id);
+      });
     language: text/javascript
   - type: beforeRequest
     code: "//NABD45689\r

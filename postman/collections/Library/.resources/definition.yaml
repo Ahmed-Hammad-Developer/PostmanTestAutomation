@@ -4,3 +4,4 @@ variables:
   ID: ""
   author_name: ""
   book_name: ""
+  flag: ""
