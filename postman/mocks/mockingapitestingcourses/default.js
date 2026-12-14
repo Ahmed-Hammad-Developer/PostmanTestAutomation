@@ -53,24 +53,25 @@ const server = http.createServer(async (req, res) => {
   if (method === "GET" && url.split("?")[0] === "/getapitestingcourses") {
     res.writeHead(200, JSON_HEADER);
     return res.end(JSON.stringify({
-      data: [
-        { course: "Postman", price: 150, category: "Javascript" },
-        { course: "SoapUI", price: 25, category: "Groovy" },
-        { course: "RestAssured", price: 100, category: "Java" },
-        { course: "RestAssured", price: 100, category: "Java" }
-      ]
-    }));
-  }
-
-  // @endpoint GET /getcoursedetails
-  if (method === "GET" && url.split("?")[0] === "/getcoursedetails") {
-    res.writeHead(200, JSON_HEADER);
-    return res.end(JSON.stringify({
-      name: "postman",
-      category: "javascript",
-      content: "videos",
-      length: "15hours",
-      students: 12342
+      instructor: "RahulShetty",
+      url: "rahulshettyacademy.com",
+      services: "projects",
+      expertise: "Automation",
+      courses: {
+        webAutomation: [
+          { courseTitle: "Selenium Webdriver Java", price: "50" },
+          { courseTitle: "Cypress", price: "40" },
+          { courseTitle: "Protractor", price: "40" }
+        ],
+        api: [
+          { courseTitle: "Rest Assured Automation using Java", price: "40" },
+          { courseTitle: "SoapUI Webservices testing", price: "50" }
+        ],
+        mobile: [
+          { courseTitle: "Appium-Mobile Testing", price: "50" }
+        ]
+      },
+      linkedIn: "https://www.linkedin.com/in/rahul-shetty-trainer/"
     }));
   }
 

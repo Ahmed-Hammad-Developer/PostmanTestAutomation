@@ -7,7 +7,7 @@ body:
 
     \  \"name\": \"{{book_name}}\",\r
 
-    \  \"isbn\": \"fhfghgjgn\",\r
+    \  \"isbn\": \"{{isbn}}\",\r
 
     \  \"aisle\": \"227\",\r
 

@@ -2,3 +2,5 @@ name: UAT
 values:
   - key: base_url
     value: ''
+  - key: book_id
+    value: ''

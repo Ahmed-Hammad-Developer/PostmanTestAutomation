@@ -1,0 +1,5 @@
+$kind: collection
+description: ""
+variables:
+  number: "400"
+  result: four hundred

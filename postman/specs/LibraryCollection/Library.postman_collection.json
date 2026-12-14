@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "Library",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "isbn", "value": "" },
+    { "key": "ID", "value": "" },
+    { "key": "author_name", "value": "" },
+    { "key": "book_name", "value": "" },
+    { "key": "flag", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "AddBook",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const code = pm.globals.get(\"CompanyCode\");",
+              "console.log(code);",
+              "const val = pm.variables.replaceIn('{{$randomInt}}');",
+              "pm.collectionVariables.set(\"isbn\", code + val);",
+              "pm.collectionVariables.set(\"book_name\", pm.iterationData.get(\"BookName\"));",
+              "console.log(pm.collectionVariables.get(\"book_name\"));",
+              "pm.collectionVariables.set(\"author_name\", pm.iterationData.get(\"Author\"));",
+              "console.log(pm.collectionVariables.get(\"author_name\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "const ID = jsonData.ID;",
+              "var req = JSON.parse(pm.request.body.raw);",
+              "pm.environment.set(\"book_id\", ID);",
+              "console.log(ID);",
+              "",
+              "function cleanupScript() {",
+              "    const book_id = generateBookID();",
+              "    pm.environment.set(\"book_id\", book_id);",
+              "    pm.collectionVariables.set(\"flag\", true);",
+              "    pm.execution.setNextRequest(\"DeleteBook\");",
+              "}",
+              "",
+              "function generateBookID() {",
+              "    return req.isbn + req.aisle;",
+              "}",
+              "",
+              "try {",
+              "    pm.test(\"Check response message\", function () {",
+              "        if (jsonData.Msg === \"successfully added\") {",
+              "            pm.response.to.have.status(200);",
+              "            pm.expect(jsonData.ID).to.not.be.null;",
+              "            pm.expect(jsonData).have.property(\"Msg\");",
+              "        } else if (jsonData.Msg === \"Book Already Exists\") {",
+              "            pm.expect(jsonData.Msg).to.eql(\"Book Already Exists\");",
+              "            cleanupScript();",
+              "        } else {",
+              "            pm.expect.fail(\"Unexpected message: \" + jsonData.Msg);",
+              "        }",
+              "    });",
+              "} catch (err) {",
+              "    console.log(\"Error in test execution: \" + err);",
+              "}",
+              "",
+              "pm.test(\"Headers cookies responstime validations\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json;charset=UTF-8\");",
+              "    pm.expect(pm.response.responseTime).to.be.below(1200);",
+              "});",
+              "",
+              "pm.test(\"ID logic validations\", function () {",
+              "    const expected_id = generateBookID();",
+              "    pm.expect(jsonData.ID).to.eql(expected_id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{book_name}}\",\n  \"isbn\": \"{{isbn}}\",\n  \"aisle\": \"227\",\n  \"author\": \"{{author_name}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/Library/Addbook.php",
+          "host": ["{{base_url}}"],
+          "path": ["Library", "Addbook.php"]
+        }
+      }
+    },
+    {
+      "name": "GetBook",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const getBookResponse = pm.response.json();",
+              "const schema = {",
+              "  \"title\": \"Generated schema for Root\",",
+              "  \"type\": \"array\",",
+              "  \"items\": {",
+              "    \"type\": \"object\",",
+              "    \"properties\": {",
+              "      \"book_name\": { \"type\": \"string\" },",
+              "      \"isbn\": { \"type\": \"string\" },",
+              "      \"aisle\": { \"type\": \"string\" },",
+              "      \"author\": { \"type\": \"string\" }",
+              "    },",
+              "    \"required\": [\"book_name\", \"isbn\", \"aisle\", \"author\"]",
+              "  }",
+              "};",
+              "",
+              "pm.test(\"validate the json response logic\", function () {",
+              "    console.log(getBookResponse);",
+              "    pm.expect(getBookResponse[0].author).to.eql(pm.collectionVariables.get(\"author_name\"));",
+              "});",
+              "",
+              "pm.test(\"validate the json schema\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              "",
+              "pm.test(\"validate Schema\", () => {",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/Library/GetBook.php?ID={{book_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["Library", "GetBook.php"],
+          "query": [{ "key": "ID", "value": "{{book_id}}" }]
+        }
+      }
+    },
+    {
+      "name": "DeleteBook",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const schema = {",
+              "  \"title\": \"Generated schema for Root\",",
+              "  \"type\": \"object\",",
+              "  \"properties\": { \"msg\": { \"type\": \"string\" } },",
+              "  \"required\": [\"msg\"]",
+              "};",
+              "",
+              "pm.test(\"validate the json schema\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.msg).to.eql(\"book is successfully deleted\");",
+              "    if (pm.collectionVariables.get(\"flag\")) {",
+              "        pm.execution.setNextRequest(\"AddBook\");",
+              "        pm.collectionVariables.set(\"flag\", false);",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"ID\":\"{{book_id}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/Library/DeleteBook.php",
+          "host": ["{{base_url}}"],
+          "path": ["Library", "DeleteBook.php"]
+        }
+      }
+    }
+  ]
+}

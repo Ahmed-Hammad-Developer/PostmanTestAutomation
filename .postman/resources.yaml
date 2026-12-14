@@ -7,6 +7,11 @@ workspace:
 cloudResources:
   collections:
     ../postman/collections/OAuth Project: 311f0584-f68e-4f8a-bb5d-2bcf57919237
+    ../postman/collections/Soap Service: 59e2917e-0f17-48bf-a50b-835c4e1d8df4
 
 localResources:
-  specs: []
+  specs:
+    - ../postman/specs/LibraryCollection/LibraryCollection.json
+resourceNameMappings:
+  specs:
+    - ../postman/specs/LibraryCollection/LibraryCollection.json: LibraryCollection

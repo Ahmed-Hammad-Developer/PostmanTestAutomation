@@ -1,0 +1,33 @@
+{
+	"id": "594ef5b2-6bb3-537f-93ab-ffc44bd33b12",
+	"values": [
+		{
+			"key": "CompanyCode",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "book_id",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "code",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"name": "Ahmed Hammad's Workspace Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2026-12-14T19:23:29.091Z",
+	"_postman_exported_using": "Postman/12.40.4"
+}

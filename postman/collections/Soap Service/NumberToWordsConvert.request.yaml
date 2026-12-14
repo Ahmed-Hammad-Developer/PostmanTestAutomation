@@ -1,0 +1,46 @@
+$kind: http-request
+url: https://www.dataaccess.com/webservicesserver/NumberConversion.wso
+method: POST
+headers:
+  Content-Type: application/soap+xml; charset=utf-8
+body:
+  type: xml
+  content: |-
+    <soap12:Envelope xmlns:soap12="http://www.w3.org/2003/05/soap-envelope">
+      <soap12:Body>
+        <NumberToWords xmlns="http://www.dataaccess.com/webservicesserver/">
+          <ubiNum>{{number}}</ubiNum>
+        </NumberToWords>
+      </soap12:Body>
+    </soap12:Envelope>
+scripts:
+  - type: afterResponse
+    code: |
+      
+      const responseJson = xml2Js(pm.response.text());
+      console.log(responseJson);
+
+      pm.test("Validate String of response",function()
+      {
+      const actualValue =responseJson["soap:Envelope"]["soap:Body"]["m:NumberToWordsResponse"]["m:NumberToWordsResult"];
+
+      pm.expect(pm.collectionVariables.get("result")).to.be.eql(actualValue);
+      });
+
+      pm.test("parsing the response",function()
+      {
+
+         pm.response.to.have.status(200);
+         pm.expect(pm.response.text()).to.include(pm.collectionVariables.get("result"));
+      });
+    language: text/javascript
+settings:
+  disabledSystemHeaders:
+    - content-type
+    - connection
+    - accept-encoding
+    - accept
+    - user-agent
+    - host
+    - content-length
+order: 1000

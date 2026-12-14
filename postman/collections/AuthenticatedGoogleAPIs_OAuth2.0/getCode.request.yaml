@@ -2,24 +2,23 @@ $kind: http-request
 url: https://accounts.google.com/o/oauth2/v2/auth?scope=https://www.googleapis.com/auth/userinfo.email&auth_url=https://accounts.google.com/o/oauth2/v2/auth&client_id={{google_oauth_token_01jp}}&response_type=code&redirect_uri=https://rahulshettyacademy.com/getCourse.php
 method: GET
 queryParams:
-  - key: scope
-    value: https://www.googleapis.com/auth/userinfo.email
-    disabled: false
-    description: ""
-  - key: auth_url
-    value: https://accounts.google.com/o/oauth2/v2/auth
-    disabled: false
-    description: ""
-  - key: client_id
-    value: "{{google_oauth_token_01jp}}"
-    disabled: false
-    description: ""
-  - key: response_type
-    value: code
-    disabled: false
-    description: ""
-  - key: redirect_uri
-    value: https://rahulshettyacademy.com/getCourse.php
-    disabled: false
-    description: ""
+  scope: https://www.googleapis.com/auth/userinfo.email
+  auth_url: https://accounts.google.com/o/oauth2/v2/auth
+  client_id: "{{google_oauth_token_01jp}}"
+  response_type: code
+  redirect_uri: https://rahulshettyacademy.com/getCourse.php
+scripts:
+  - type: beforeRequest
+    code: "/*\r
+
+      getCode -> got to the website and hit the link manually \r
+
+      get the url from the browser and put it into random \r
+
+      to take the code and put it into the global variable\r
+
+      and the scope into the actual request \r
+
+      \ */"
+    language: text/javascript
 order: 1000
