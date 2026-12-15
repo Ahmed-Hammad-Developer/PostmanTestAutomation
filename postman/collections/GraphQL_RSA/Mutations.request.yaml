@@ -1,0 +1,45 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/gq/graphql
+method: POST
+body:
+  type: graphql
+  content:
+    query: "mutation($locationName:String!,$characterName:String!,$episodeName:String!) {\r
+
+      \  createLocation(location: {name: $locationName, type: \"AfricZone\", dimension: \"234\"}) {\r
+
+      \    id\r
+
+      \  }\r
+
+      \  createCharacter(character: {name: $characterName, type: \"Macho\", status: \"dead\", species: \"fantasy\", gender:\"male\", image:\".png\", originId: 9333, locationId: 9333}) {\r
+
+      \    id\r
+
+      \  }\r
+
+      \  createEpisode(episode: {name: $episodeName, air_date: \"1950 June\", episode: \"Prime\"}) {\r
+
+      \    id\r
+
+      \  }\r
+
+      \  deleteLocations(locationIds:[2,5])\r
+
+      \  {\r
+
+      \    locationsDeleted\r
+
+      \  }\r
+
+      }\r\n"
+    variables: "{\r
+
+      \  \"locationName\": \"Egp\",\r
+
+      \  \"characterName\": \"Ahmed\",\r
+
+      \  \"episodeName\": \"Manifest\"\r
+
+      }"
+order: 2000

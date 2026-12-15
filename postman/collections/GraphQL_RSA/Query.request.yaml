@@ -1,0 +1,69 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/gq/graphql
+method: POST
+body:
+  type: graphql
+  content:
+    query: "query ($characterId: Int!, $episodeid: Int!) {\r
+
+      \  character(characterId: $characterId) {\r
+
+      \    name\r
+
+      \    gender\r
+
+      \    status\r
+
+      \    id\r
+
+      \  }\r
+
+      \  location(locationId: 8) {\r
+
+      \    name\r
+
+      \    dimension\r
+
+      \  }\r
+
+      \  episode(episodeId: $episodeid) {\r
+
+      \    name\r
+
+      \    air_date\r
+
+      \    episode\r
+
+      \  }\r
+
+      \  characters(filters: {name: \"Rahul\"}) {\r
+
+      \    info {\r
+
+      \      count\r
+
+      \    }\r
+
+      \    result {\r
+
+      \      name\r
+
+      \      type\r
+
+      \    }\r
+
+      \  }\r
+
+      }"
+    variables: "{\r
+
+      \  \"characterId\": 8,\r
+
+      \  \"episodeid\": 1\r
+
+      }"
+scripts:
+  - type: afterResponse
+    code: "// https://rahulshettyacademy.com/gq/graphql -> qraphql query "
+    language: text/javascript
+order: 1000
