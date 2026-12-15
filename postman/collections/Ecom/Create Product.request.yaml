@@ -1,0 +1,49 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/api/ecom/product/add-product
+method: POST
+headers:
+  Authorization: "{{token}}"
+body:
+  type: formdata
+  content:
+    - type: text
+      key: productName
+      value: "{{productName}}"
+      disabled: false
+    - type: text
+      key: productAddedBy
+      value: "{{userId}}"
+      disabled: false
+    - type: text
+      key: productCategory
+      value: fashion
+      disabled: false
+    - type: text
+      key: productSubCategory
+      value: shirts
+      disabled: false
+    - type: text
+      key: productPrice
+      value: "11500"
+      disabled: false
+    - type: text
+      key: productDescription
+      value: Addias Originals
+      disabled: false
+    - type: text
+      key: productFor
+      value: women
+      disabled: false
+    - type: file
+      key: productImage
+      src:
+        - postman-cloud:///1f1f8767-7f54-4c70-a691-cd5b7aac642d
+      disabled: false
+scripts:
+  - type: afterResponse
+    code: |-
+      const jsonData = pm.response.json();
+      pm.collectionVariables.set("productId",jsonData.productId);
+      pm.expect(jsonData.message).to.eql("Product Added Successfully");
+    language: text/javascript
+order: 2000

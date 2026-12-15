@@ -1,0 +1,20 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/api/ecom/auth/login
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "userEmail": "ahmed.hammad.developer99@gmail.com",
+        "userPassword": "CT@Ham2027"
+    }
+scripts:
+  - type: afterResponse
+    code: |+
+      const jsonData = pm.response.json();
+      pm.expect(jsonData.message).to.eql("Login Successfully")
+      pm.collectionVariables.set("token",jsonData.token);
+      pm.collectionVariables.set("userId",jsonData.userId);
+
+    language: text/javascript
+order: 1000

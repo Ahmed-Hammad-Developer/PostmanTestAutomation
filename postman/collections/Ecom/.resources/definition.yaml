@@ -1,0 +1,8 @@
+$kind: collection
+description: ""
+variables:
+  token: ""
+  userId: ""
+  productId: ""
+  orderId: ""
+  productName: Automation

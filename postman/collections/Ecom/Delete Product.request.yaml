@@ -1,0 +1,13 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/api/ecom/product/delete-product/{{productId}}
+method: DELETE
+headers:
+  Authorization: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 5000

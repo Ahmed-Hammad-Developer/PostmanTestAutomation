@@ -1,0 +1,24 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/api/ecom/order/create-order
+method: POST
+headers:
+  Authorization: "{{token}}"
+body:
+  type: json
+  content: |-
+    {
+        "orders": [
+            {
+                "country": "India",
+                "productOrderedId": "{{productId}}"
+            }
+        ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const jsonData = pm.response.json();
+      pm.collectionVariables.set("orderId",jsonData.orders[0]);
+      pm.expect(jsonData.message).to.eql("Order Placed Successfully");
+    language: text/javascript
+order: 3000

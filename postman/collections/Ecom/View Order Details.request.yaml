@@ -1,0 +1,14 @@
+$kind: http-request
+url: https://rahulshettyacademy.com/api/ecom/order/get-orders-details?id={{orderId}}
+method: GET
+headers:
+  Authorization: "{{token}}"
+queryParams:
+  id: "{{orderId}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      const jsonData = pm.response.json();
+      pm.expect(jsonData.data.productName).to.eql(pm.collectionVariables.get("productName"));
+    language: text/javascript
+order: 4000
